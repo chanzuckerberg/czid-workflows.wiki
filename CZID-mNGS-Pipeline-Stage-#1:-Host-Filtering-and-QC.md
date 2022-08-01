@@ -11,6 +11,7 @@ The sequence of steps referred to collectively as "Host Filtering and QC" are as
 7. Subsampling to 1 million fragments (reads/read-pairs) if > 1M remain after step (6)
 8. Filter out human sequences, regardless of host (using STAR, Bowtie2, and GSNAP)
 
+The default host filtering databases for a human host can be found [here](https://github.com/chanzuckerberg/czid-workflows/blob/main/short-read-mngs/host_filter_defaults.yml)
 
 Alignment of reads to NCBI NR and NT databases is computationally intensive. In many metagenomic NGS samples for pathogen identification, the majority of sequencing reads belong to the host from which the sample was taken. Therefore, to reduce the total input to downstream microbial alignment steps, rapid host filtration and QC steps are applied. 
 

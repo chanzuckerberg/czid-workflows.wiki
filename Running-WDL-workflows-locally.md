@@ -58,17 +58,17 @@ First let’s run the workflow on small, synthetic FASTQ reads using small refer
 
 #### consensus-genomes
 ```bash
-miniwdl run czid-workflows/consensus-genome/run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
-fastqs_0=czid-workflows/consensus-genome/test/Ct20K.fastq.gz ref_accession_id=MN908947.3 \
---input czid-workflows/consensus-genome/test/local_test.yml --verbose
+miniwdl run workflows/consensus-genome/run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
+fastqs_0=workflows/consensus-genome/test/Ct20K.fastq.gz ref_accession_id=MN908947.3 \
+--input workflows/consensus-genome/test/local_test.yml --verbose
 ```
 #### short-read-mngs
 ```bash
-miniwdl run czid-workflows/short-read-mngs/local_driver.wdl \
+miniwdl run workflows/short-read-mngs/local_driver.wdl \
     docker_image_id=<<TAG>> \
-    fastqs_0=czid-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
-    fastqs_1=czid-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
-    -i czid-workflows/short-read-mngs/test/local_test_viral.yml --verbose
+    fastqs_0=workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
+    fastqs_1=workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
+    -i workflows/short-read-mngs/test/local_test_viral.yml --verbose
 ```
 
 Breaking this down,
@@ -144,11 +144,11 @@ Follow the steps above to set up miniwdl and its download cache. The download ca
 Change into a working directory under `mnt` and, as above, clone `czid-workflows` and pull or build the Docker image. Then launch the same small synthetic FASTQ pair on the full databases:
 
 ```bash
-miniwdl run czid-workflows/short-read-mngs/local_driver.wdl \
+miniwdl run workflows/short-read-mngs/local_driver.wdl \
     docker_image_id=<<TAG>> \
-    fastqs_0=czid-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
-    fastqs_1=czid-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
-    -i czid-workflows/tests/short-read-mngs/local_test.yml --verbose
+    fastqs_0=workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
+    fastqs_1=workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
+    -i workflows/short-read-mngs/test/local_test.yml --verbose
 ```
 
 *Historical note*: before being packaged in WDL (2020), the short-read-mngs pipeline was orchestrated within a custom framework, [idseq-dag](https://github.com/chanzuckerberg/idseq-dag). CZ ID is currently in a transition phase where the high-level pipeline is expressed in WDL, while the logic for individual steps largely resides in idseq-dag modules; and the WDL tasks just invoke the latter. The idseq-dag portions may recede slowly over time, as new and revised steps are implemented first as WDL tasks.

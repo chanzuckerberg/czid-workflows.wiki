@@ -20,5 +20,5 @@ The documentation presented here reflects the current CZ ID pipeline status and 
 
 The pipeline relies on a variety of different software, whose versions are listed below.
 The most up-to-date version information can be found in the
-[Dockerfile](https://github.com/chanzuckerberg/czid-workflows/blob/main/short-read-mngs/Dockerfile).
+[Dockerfile](https://github.com/chanzuckerberg/czid-workflows/blob/main/workflows/short-read-mngs/Dockerfile).
 

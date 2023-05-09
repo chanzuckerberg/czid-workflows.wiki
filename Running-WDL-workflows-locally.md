@@ -43,11 +43,11 @@ To pull the existing image, see the [Packages page for czid-workflows](https://g
 Building the image from the Dockerfile takes several minutes, but doesn’t require logging in anywhere. To build it, 
 
 ```bash
-docker build -t czid-consensus-genome czid-workflows/consensus-genome
+./scripts/docker-build.sh workflows/consensus-genome -t czid-consensus-genome
 ```
 or
 ```bash
-docker build -t czid-short-read-mngs czid-workflows/short-read-mngs
+./scripts/docker-build.sh workflows/short-read-mngs -t czid-short-read-mngs
 ```
 
 and note the local tag (`czid-consensus-genome` or `czid-short-read-mngs`).
